@@ -1,0 +1,16 @@
+import type { Hono } from "hono";
+import { ProductsService } from "../services/products.service.js";
+
+export class ProductsRoutes {
+  app: Hono;
+  sertvice = new ProductsService();
+  constructor(app: Hono) {
+    this.app = app;
+  }
+
+  routes() {
+    this.app.get("/products", async (c) =>
+      this.sertvice.handler.getProducts(c),
+    );
+  }
+}
