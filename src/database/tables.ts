@@ -2,12 +2,14 @@ export const tabelaApi = /*SQL */ `
 
     CREATE TABLE IF NOT EXISTS "products" (
         "id" INTEGER NOT NULL PRIMARY KEY,
+        "user_id" INTEGER NOT NULL,
         "slug" TEXT NOT NULL,
         "nome" TEXT NOT NULL,
         "preco" TEXT NOT NULL,
         "descricao" TEXT NOT NULL,
         "foto" TEXT NOT NULL,
-        "created" TEXT DEFAULT CURRENT_TIMESTAMP
+        "created" TEXT DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY ("user_id") REFERENCES "users" ("id")
 
     ) STRICT;
     CREATE TABLE IF NOT EXISTS "productsBuy" (
