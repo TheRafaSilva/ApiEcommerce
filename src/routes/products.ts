@@ -12,5 +12,6 @@ export class ProductsRoutes {
     this.app.get("/products", async (c) =>
       this.sertvice.handler.getProducts(c),
     );
+    this.app.post("/product/post", this.sertvice.handler.postProducts);
   }
 }
