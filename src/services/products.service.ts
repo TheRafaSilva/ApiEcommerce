@@ -6,7 +6,9 @@ export class ProductsService {
   query = new ProductsRepository();
   handler = {
     getProducts: async (c: Context) => {
-      return c.json({ message: "Post products" });
+      const products = this.query.selectProducts();
+
+      return c.json({ products });
     },
     postProducts: async (c: Context) => {
       const { name, price, description, foto }: Record<string, any> =
