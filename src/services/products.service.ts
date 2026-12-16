@@ -51,5 +51,54 @@ export class ProductsService {
       c.status(200);
       return c.json({ product });
     },
+    postBuyProduct: async (c: Context) => {
+      const slug = c.req.param("slug");
+
+      const myUser = 2;
+
+      if (!slug) {
+        c.status(400);
+        return c.json({ message: "Forneça um slug" });
+      }
+
+      const productId = this.query.selectProduct({ slug });
+
+      if (!productId) {
+        c.status(404);
+        return c.json({ message: "Produto não encontrado" });
+      }
+
+      const productUserId = this.query.selectProductUserId({ user_id: 1 });
+
+      if (myUser === productUserId?.product_user_id) {
+        c.status(400);
+        return c.json({ message: "Erro ao comprar produto" });
+      }
+
+      const productBuy = this.query.selectProductBuy({ slug: productId.slug });
+
+      if (productBuy.id) {
+        c.status(409);
+        return c.json({ message: "Produto já foi comprado" });
+      }
+
+      if (!productUserId) {
+        c.status(400);
+        return c.json({ message: "Erro ao selecionar produto" });
+      }
+
+      const insertProductBuy = this.query.insertProductBuy({
+        product_id: productUserId?.product_user_id,
+        vendor_id: productUserId.user_id,
+        buy_user_id: myUser,
+      });
+
+      if (!insertProductBuy.changes) {
+        c.status(400);
+        return c.json({ message: "Erro ao comprar produto" });
+      }
+
+      return c.json({ message: "Transação concluida" });
+    },
   };
 }

@@ -13,6 +13,7 @@ export class ProductsRoutes {
       this.sertvice.handler.getProducts(c),
     );
     this.app.post("/product/post", this.sertvice.handler.postProducts);
-    this.app.get('/product/:slug',this.sertvice.handler.getProduct)
+    this.app.get("/product/:slug", this.sertvice.handler.getProduct);
+    this.app.post("/product/buy/:slug", this.sertvice.handler.postBuyProduct);
   }
 }
