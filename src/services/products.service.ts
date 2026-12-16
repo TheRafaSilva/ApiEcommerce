@@ -115,5 +115,11 @@ export class ProductsService {
       c.status(200);
       return c.json({ productsBuy });
     },
+    getProductSell: async (c: Context) => {
+      const products = this.query.selectProductsSell({ user_id: 1 });
+
+      c.status(200);
+      return c.json({ products });
+    },
   };
 }
