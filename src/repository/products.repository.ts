@@ -159,4 +159,24 @@ export class ProductsRepository extends DataBase {
       )
       .all(user_id) as [];
   }
+  selectProductsSell({ user_id }: { user_id: number }) {
+    return this.db
+      .prepare(
+        /*SQL */ `
+    
+      SELECT "a"."cep","a"."rua",
+      "a"."numero","a"."bairro","a"."cidade","a"."estado"
+      ,"u"."name","u"."email" AS "comprador",
+      "p"."foto","p"."nome","p"."preco"
+      
+      FROM "productsSell" AS "ps" INNER JOIN "users" AS "u" ON 
+      "ps"."buy_user_id" = "u"."id"
+      LEFT JOIN "address" AS "a" ON "u"."id" = "ps"."buy_user_id"
+      INNER JOIN "products" AS "p" ON "ps"."product_id" = "p"."id"
+      WHERE "ps"."vendor_id" = ?
+      
+    `,
+      )
+      .all(user_id);
+  }
 }
