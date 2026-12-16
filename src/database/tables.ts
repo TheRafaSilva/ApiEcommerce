@@ -9,22 +9,34 @@ export const tabelaApi = /*SQL */ `
         "descricao" TEXT NOT NULL,
         "foto" TEXT NOT NULL,
         "created" TEXT DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY ("user_id") REFERENCES "users" ("id")
+        FOREIGN KEY ("user_id") REFERENCES "users" ("id") ON DELETE CASCADE
 
     ) STRICT;
     CREATE TABLE IF NOT EXISTS "productsBuy" (
         "id" INTEGER NOT NULL PRIMARY KEY,
         "product_id" INTEGER NOT NULL UNIQUE,
+        "vendor_id" INTEGER NOT NULL,
+        "buy_user_id" INTEGER NOT NULL,
         "created" TEXT DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY ("product_id") REFERENCES "products"("id"),
-        FOREIGN KEY ("product_id") REFERENCES "users"("id")
+        UNIQUE("vendor_id","product_id"),
+        UNIQUE("buy_user_id","product_id"),
+        FOREIGN KEY ("product_id") REFERENCES "products"("id") ON DELETE CASCADE,
+        FOREIGN KEY ("vendor_id") REFERENCES "users"("id") ON DELETE CASCADE,
+        FOREIGN KEY ("buy_user_id") REFERENCES "users"("id") ON DELETE CASCADE,
+        FOREIGN KEY ("product_id") REFERENCES "users"("id") ON DELETE CASCADE
     ) STRICT;
     CREATE TABLE IF NOT EXISTS "productsSell" (
         "id" INTEGER NOT NULL PRIMARY KEY,
         "product_id" INTEGER NOT NULL UNIQUE,
         "created" TEXT DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY ("product_id") REFERENCES "products"("id"),
-        FOREIGN KEY ("product_id") REFERENCES "users"("id")
+        "vendor_id" INTEGER NOT NULL,
+        "buy_user_id" INTEGER NOT NULL,
+        UNIQUE("vendor_id","product_id"),
+        UNIQUE("buy_user_id","product_id"),
+        FOREIGN KEY ("vendor_id") REFERENCES "users"("id") ON DELETE CASCADE,
+        FOREIGN KEY ("buy_user_id") REFERENCES "users"("id") ON DELETE CASCADE,
+        FOREIGN KEY ("product_id") REFERENCES "products"("id") ON DELETE CASCADE,
+        FOREIGN KEY ("product_id") REFERENCES "users"("id") ON DELETE CASCADE
     ) STRICT;
     CREATE TABLE IF NOT EXISTS "users" (
         "id" INTEGER NOT NULL PRIMARY KEY,
@@ -41,7 +53,7 @@ export const tabelaApi = /*SQL */ `
         "bairro" TEXT,
         "cidade" TEXT,
         "estado" TEXT,
-        FOREIGN KEY ("id") REFERENCES "users"("id")
+        FOREIGN KEY ("id") REFERENCES "users"("id") ON DELETE CASCADE
     )STRICT;
 
 `;

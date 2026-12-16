@@ -62,12 +62,61 @@ export class ProductsRepository extends DataBase {
       
     `,
       )
-      .get(slug) as {
-      slug: string;
-      nome: string;
-      preco: string;
-      descricao: string;
-      foto: string;
-    } | undefined;
+      .get(slug) as
+      | {
+          slug: string;
+          nome: string;
+          preco: string;
+          descricao: string;
+          foto: string;
+        }
+      | undefined;
+  }
+  insertProductBuy({
+    product_id,
+    vendor_id,
+    buy_user_id,
+  }: {
+    product_id: number;
+    vendor_id: number;
+    buy_user_id: number;
+  }) {
+    return this.db
+      .prepare(
+        /*SQL */ `
+      
+    
+      INSERT OR IGNORE INTO "productsBuy" (
+        "product_id","vendor_id","buy_user_id"
+      )
+      VALUES (?,?,?)
+      
+    `,
+      )
+      .run(product_id, vendor_id, buy_user_id);
+  }
+  selectProductUserId({ user_id }: { user_id: number }) {
+    return this.db
+      .prepare(
+        /*SQL */ `
+    
+      SELECT "p"."user_id" AS "product_user_id","u"."id" AS "user_id" FROM "products" AS "p" INNER JOIN 
+      "users" AS "u" WHERE "p"."user_id" = "u"."id" AND "p"."user_id" = ?
+    `,
+      )
+      .get(user_id) as { product_user_id: number; user_id: number } | undefined;
+  }
+  selectProductBuy({ slug }: { slug: string }) {
+    return this.db
+      .prepare(
+        /*SQL */ `
+      
+    
+      SELECT "pb"."id" FROM "productsBuy" AS "pb" INNER JOIN "products" AS "p" 
+      WHERE "pb"."product_id" = "p"."user_id" AND "p"."slug" = ?
+      
+    `,
+      )
+      .get(slug) as { id: number };
   }
 }
