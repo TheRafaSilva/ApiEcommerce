@@ -36,4 +36,21 @@ export class ProductsRepository extends DataBase {
       console.log(err);
     }
   }
+  selectProducts() {
+    return this.db
+      .prepare(
+        /*SQL */ `
+    
+      SELECT "slug","nome","preco","descricao","foto" FROM "products"
+      
+    `,
+      )
+      .all() as {
+      slug: string;
+      nome: string;
+      preco: string;
+      descricao: string;
+      foto: string;
+    }[];
+  }
 }
