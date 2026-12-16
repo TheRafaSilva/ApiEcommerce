@@ -15,5 +15,6 @@ export class ProductsRoutes {
     this.app.post("/product/post", this.sertvice.handler.postProducts);
     this.app.get("/product/:slug", this.sertvice.handler.getProduct);
     this.app.post("/product/buy/:slug", this.sertvice.handler.postBuyProduct);
+    this.app.get("/products/buy", this.sertvice.handler.getProductsBuy);
   }
 }
