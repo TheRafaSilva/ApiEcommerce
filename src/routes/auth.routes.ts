@@ -1,0 +1,14 @@
+import type { Hono } from "hono";
+import { AuthService } from "../services/auth.service.js";
+
+export class AuthRoutes {
+  app: Hono;
+  service = new AuthService();
+  constructor(app: Hono) {
+    this.app = app;
+  }
+
+  routes() {
+    this.app.post("/auth/user", this.service.handler.postUser);
+  }
+}
