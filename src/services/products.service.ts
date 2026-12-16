@@ -77,7 +77,7 @@ export class ProductsService {
 
       const productBuy = this.query.selectProductBuy({ slug: productId.slug });
 
-      if (productBuy.id) {
+      if (productBuy?.id) {
         c.status(409);
         return c.json({ message: "Produto já foi comprado" });
       }
@@ -92,8 +92,17 @@ export class ProductsService {
         vendor_id: productUserId.user_id,
         buy_user_id: myUser,
       });
+      const insertProductSell = this.query.insertProductSell({
+        product_id: productUserId?.product_user_id,
+        vendor_id: productUserId.user_id,
+        buy_user_id: myUser,
+      });
 
       if (!insertProductBuy.changes) {
+        c.status(400);
+        return c.json({ message: "Erro ao comprar produto" });
+      }
+      if (!insertProductSell.changes) {
         c.status(400);
         return c.json({ message: "Erro ao comprar produto" });
       }

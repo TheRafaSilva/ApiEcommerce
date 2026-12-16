@@ -119,4 +119,27 @@ export class ProductsRepository extends DataBase {
       )
       .get(slug) as { id: number };
   }
+  insertProductSell({
+    product_id,
+    vendor_id,
+    buy_user_id,
+  }: {
+    product_id: number;
+    vendor_id: number;
+    buy_user_id: number;
+  }) {
+    return this.db
+      .prepare(
+        /*SQL */ `
+      
+    
+      INSERT OR IGNORE INTO "productsSell" (
+        "product_id","vendor_id","buy_user_id"
+      )
+      VALUES (?,?,?)
+      
+    `,
+      )
+      .run(product_id, vendor_id, buy_user_id);
+  }
 }
