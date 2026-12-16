@@ -109,5 +109,11 @@ export class ProductsService {
 
       return c.json({ message: "Transação concluida" });
     },
+    getProductsBuy: async (c: Context) => {
+      const productsBuy = this.query.selectProductsBuy({ user_id: 2 });
+
+      c.status(200);
+      return c.json({ productsBuy });
+    },
   };
 }
