@@ -142,4 +142,21 @@ export class ProductsRepository extends DataBase {
       )
       .run(product_id, vendor_id, buy_user_id);
   }
+  selectProductsBuy({ user_id }: { user_id: number }) {
+    return this.db
+      .prepare(
+        /*SQL */ `
+      
+    
+      SELECT "pb"."id","p"."slug","p"."preco","p"."nome", "u"."email" AS "vendedor_email" FROM "productsBuy" AS "pb" 
+      INNER JOIN "products" AS "p"
+      ON "pb"."product_id" = "p"."id"
+      INNER JOIN "users" AS "u" 
+      ON "u"."id" = "pb"."vendor_id" 
+      AND "pb"."buy_user_id" = ?
+      
+    `,
+      )
+      .all(user_id) as [];
+  }
 }
