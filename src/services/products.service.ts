@@ -33,5 +33,23 @@ export class ProductsService {
       c.status(201);
       return c.json({ message: "Produto criado" });
     },
+    getProduct: async (c: Context) => {
+      const slug = c.req.param("slug");
+
+      if (!slug) {
+        c.status(400);
+        return c.json({ status: 400, message: "Forneça um slug" });
+      }
+
+      const product = this.query.selectProduct({ slug: slug });
+
+      if (!product) {
+        c.status(404);
+        return c.json({ status: 404, message: "Produto não encontrado" });
+      }
+
+      c.status(200);
+      return c.json({ product });
+    },
   };
 }
