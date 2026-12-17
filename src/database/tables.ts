@@ -55,5 +55,14 @@ export const tabelaApi = /*SQL */ `
         "estado" TEXT,
         FOREIGN KEY ("id") REFERENCES "users"("id") ON DELETE CASCADE
     )STRICT;
+    CREATE TABLE IF NOT EXISTS "session" (
+        "id" INTEGER NOT NULL PRIMARY KEY,
+        "sid_hash" BLOB NOT NULL,
+        "user_id" INTEGER NOT NULL,
+        "ip" TEXT,
+        "ua" TEXT,
+        "expires" TEXT NOT NULL,
+        "revoked" INTEGER DEFAULT 0  CHECK ( "revoked" IN (0,1))
+    )STRICT;
 
 `;

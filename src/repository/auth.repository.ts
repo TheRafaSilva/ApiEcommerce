@@ -67,4 +67,48 @@ export class AuthRepository extends DataBase {
       )
       .run(user_id, cep, rua, numero, bairro, cidade, estado);
   }
+  selectUserLogin({ email, password }: { email: string; password: string }) {
+    return this.db
+      .prepare(
+        /*SQL */ `
+    
+      SELECT "id" FROM "users" WHERE "email" = ? AND "password" = ?
+      
+      
+    `,
+      )
+      .get(email, password) as { id: number };
+  }
+  insertSession({
+    sid_hash,
+    user_id,
+    ip,
+    ua,
+    expires,
+  }: {
+    sid_hash: any;
+    user_id: number;
+    ip: string;
+    ua: string;
+    expires: number;
+  }) {
+    return this.db
+      .prepare(
+        /*SQL */ `
+    
+      INSERT INTO "session" (
+        "sid_hash",
+        "user_id",
+        "ip",
+        "ua",
+        "expires"
+      )
+      VALUES (
+        ?,?,?,?,?
+      )
+      
+      `,
+      )
+      .run(sid_hash, user_id, ip, ua, Math.floor(expires / 1000));
+  }
 }

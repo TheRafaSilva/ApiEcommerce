@@ -10,5 +10,6 @@ export class AuthRoutes {
 
   routes() {
     this.app.post("/auth/user", this.service.handler.postUser);
+    this.app.post("/auth/login", this.service.handler.postLogin);
   }
 }
