@@ -1,8 +1,10 @@
 import type { Context } from "hono";
 import { AuthRepository } from "../repository/auth.repository.js";
+import { SessionService } from "../utils/session/session.js";
 
 export class AuthService {
   query = new AuthRepository();
+  session = new SessionService();
   handler = {
     postUser: async (c: Context) => {
       const {
@@ -38,6 +40,23 @@ export class AuthService {
 
       c.status(201);
       return c.json({ message: "Post user" });
+    },
+    postLogin: async (c: Context) => {
+      const { email, password }: Record<string, any> = await c.req.json();
+
+      const selectUser = this.query.selectUserLogin({ email, password });
+
+      if (!selectUser) {
+        c.status(404);
+        return c.json({ message: "Dados incorretos" });
+      }
+
+      const sessionInsert = await this.session.session({
+        user_id: selectUser.id,
+      });
+
+      c.status(201);
+      return c.json({ message: "Login feito" });
     },
   };
 }
