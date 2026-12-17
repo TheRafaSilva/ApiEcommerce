@@ -1,6 +1,7 @@
 import type { Context } from "hono";
 import { AuthRepository } from "../repository/auth.repository.js";
 import { SessionService } from "../utils/session/session.js";
+import { getCookie } from "hono/cookie";
 
 export class AuthService {
   query = new AuthRepository();
@@ -51,12 +52,27 @@ export class AuthService {
         return c.json({ message: "Dados incorretos" });
       }
 
+      const revoke = this.query.revokedAllSession({ user_id: selectUser.id });
+
       const sessionInsert = await this.session.session({
         user_id: selectUser.id,
       });
 
       c.status(201);
       return c.json({ message: "Login feito" });
+    },
+    getLogin: async (c: Context) => {
+      const cookieSid = getCookie(c, "__sid");
+
+      if (!cookieSid) {
+        c.status(409);
+        return c.json({ message: "Usuário não autorizado" });
+      }
+
+      const user = await this.session.getSession({ sid: cookieSid });
+
+      c.status(200);
+      return c.json({ user });
     },
   };
 }
