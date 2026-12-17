@@ -1,3 +1,4 @@
+import { sha256 } from "hono/utils/crypto";
 import { AuthRepository } from "../../repository/auth.repository.js";
 import { HashedLogin, randomBytesSync } from "../createHash.js";
 
@@ -17,5 +18,14 @@ export class SessionService extends AuthRepository {
     return {
       sid,
     };
+  }
+  async getSession({ sid }: { sid: string }) {
+    const hash = await new HashedLogin(sid).sid_hash();
+    if (!hash) {
+      return;
+    }
+
+    const selectUser = this.selectUserSession({ sid_hash: hash });
+    return selectUser;
   }
 }
