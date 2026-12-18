@@ -6,6 +6,7 @@ import { AuthRoutes } from "./routes/auth.routes.js";
 
 const hono = new Hono();
 
+new ProductsRoutes(hono).middlewares();
 new ProductsRoutes(hono).routes();
 new AuthRoutes(hono).routes();
 

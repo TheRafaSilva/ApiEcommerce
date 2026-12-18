@@ -1,5 +1,6 @@
 import type { Hono } from "hono";
 import { ProductsService } from "../services/products.service.js";
+import { AuthMiddleware } from "../middlewares/auth.middleware.js";
 
 export class ProductsRoutes {
   app: Hono;
@@ -17,5 +18,13 @@ export class ProductsRoutes {
     this.app.post("/product/buy/:slug", this.sertvice.handler.postBuyProduct);
     this.app.get("/products/buy", this.sertvice.handler.getProductsBuy);
     this.app.get("/products/sell", this.sertvice.handler.getProductSell);
+  }
+  middlewares() {
+    this.app.use("/product/post", async (c, next) => {
+      return await AuthMiddleware(c, next);
+    });
+    this.app.use("/product/buy/:slug", async (c, next) => {
+      return await AuthMiddleware(c, next);
+    });
   }
 }

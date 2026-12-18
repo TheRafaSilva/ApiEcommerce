@@ -111,4 +111,33 @@ export class AuthRepository extends DataBase {
       )
       .run(sid_hash, user_id, ip, ua, Math.floor(expires / 1000));
   }
+  selectUserHash({ sid_hash }: { sid_hash: Buffer }) {
+    return this.db
+      .prepare(
+        /*SQL */ `
+    
+      SELECT "s"."revoked","s"."expires","u"."email","u"."name","u"."id" FROM "session" AS "s" INNER JOIN "users" AS "u" ON "u"."id" = "s"."user_id" WHERE "sid_hash" = ?
+      
+      
+    `,
+      )
+      .get(sid_hash) as {
+      revoked: number;
+      expires: string;
+      email: string;
+      name: string;
+      id: number;
+    };
+  }
+  insertRevokedSession({ sid_hash }: { sid_hash: Buffer }) {
+    return this.db
+      .prepare(
+        /*SQL */ `
+    
+      UPDATE "session" SET "revoked" = 1 WHERE "sid_hash" = ?
+      
+    `,
+      )
+      .run(sid_hash);
+  }
 }

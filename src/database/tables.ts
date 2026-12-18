@@ -14,29 +14,24 @@ export const tabelaApi = /*SQL */ `
     ) STRICT;
     CREATE TABLE IF NOT EXISTS "productsBuy" (
         "id" INTEGER NOT NULL PRIMARY KEY,
-        "product_id" INTEGER NOT NULL UNIQUE,
+        "product_id" INTEGER NOT NULL,
         "vendor_id" INTEGER NOT NULL,
         "buy_user_id" INTEGER NOT NULL,
         "created" TEXT DEFAULT CURRENT_TIMESTAMP,
-        UNIQUE("vendor_id","product_id"),
-        UNIQUE("buy_user_id","product_id"),
         FOREIGN KEY ("product_id") REFERENCES "products"("id") ON DELETE CASCADE,
         FOREIGN KEY ("vendor_id") REFERENCES "users"("id") ON DELETE CASCADE,
-        FOREIGN KEY ("buy_user_id") REFERENCES "users"("id") ON DELETE CASCADE,
-        FOREIGN KEY ("product_id") REFERENCES "users"("id") ON DELETE CASCADE
+        FOREIGN KEY ("buy_user_id") REFERENCES "users"("id") ON DELETE CASCADE
+    
     ) STRICT;
     CREATE TABLE IF NOT EXISTS "productsSell" (
         "id" INTEGER NOT NULL PRIMARY KEY,
-        "product_id" INTEGER NOT NULL UNIQUE,
+        "product_id" INTEGER NOT NULL,
         "created" TEXT DEFAULT CURRENT_TIMESTAMP,
         "vendor_id" INTEGER NOT NULL,
         "buy_user_id" INTEGER NOT NULL,
-        UNIQUE("vendor_id","product_id"),
-        UNIQUE("buy_user_id","product_id"),
         FOREIGN KEY ("vendor_id") REFERENCES "users"("id") ON DELETE CASCADE,
         FOREIGN KEY ("buy_user_id") REFERENCES "users"("id") ON DELETE CASCADE,
-        FOREIGN KEY ("product_id") REFERENCES "products"("id") ON DELETE CASCADE,
-        FOREIGN KEY ("product_id") REFERENCES "users"("id") ON DELETE CASCADE
+        FOREIGN KEY ("product_id") REFERENCES "products"("id") ON DELETE CASCADE
     ) STRICT;
     CREATE TABLE IF NOT EXISTS "users" (
         "id" INTEGER NOT NULL PRIMARY KEY,

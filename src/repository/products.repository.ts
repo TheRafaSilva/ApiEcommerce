@@ -58,7 +58,7 @@ export class ProductsRepository extends DataBase {
       .prepare(
         /*SQL */ `
     
-      SELECT "slug","nome","preco","descricao","foto" FROM "products" WHERE "slug" = ?
+      SELECT "slug","nome","preco","descricao","foto","user_id" FROM "products" WHERE "slug" = ?
       
     `,
       )
@@ -69,6 +69,7 @@ export class ProductsRepository extends DataBase {
           preco: string;
           descricao: string;
           foto: string;
+          user_id: number;
         }
       | undefined;
   }
@@ -95,25 +96,28 @@ export class ProductsRepository extends DataBase {
       )
       .run(product_id, vendor_id, buy_user_id);
   }
-  selectProductUserId({ user_id }: { user_id: number }) {
+  selectProductUserId({ user_id, slug }: { user_id: number; slug: string }) {
     return this.db
       .prepare(
         /*SQL */ `
     
-      SELECT "p"."user_id" AS "product_user_id","u"."id" AS "user_id" FROM "products" AS "p" INNER JOIN 
-      "users" AS "u" WHERE "p"."user_id" = "u"."id" AND "p"."user_id" = ?
+      SELECT "p"."id" AS "product_id","p"."slug", "u"."id" AS "user_id" FROM "products" AS "p" INNER JOIN 
+      "users" AS "u" WHERE "p"."user_id" = "u"."id" AND "p"."user_id" = ? AND "p"."slug" = ?
     `,
       )
-      .get(user_id) as { product_user_id: number; user_id: number } | undefined;
+      .get(user_id, slug) as
+      | { product_id: number; user_id: number; slug: string }
+      | undefined;
   }
   selectProductBuy({ slug }: { slug: string }) {
+    console.log(slug);
     return this.db
       .prepare(
         /*SQL */ `
       
     
       SELECT "pb"."id" FROM "productsBuy" AS "pb" INNER JOIN "products" AS "p" 
-      WHERE "pb"."product_id" = "p"."user_id" AND "p"."slug" = ?
+      ON "pb"."product_id" = "p"."id" WHERE "p"."slug" = ?
       
     `,
       )
