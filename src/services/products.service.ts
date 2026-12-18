@@ -1,6 +1,7 @@
 import type { Context } from "hono";
 import { ProductsRepository } from "../repository/products.repository.js";
 import { randomBytes } from "node:crypto";
+import type { constants } from "node:buffer";
 
 export class ProductsService {
   query = new ProductsRepository();
@@ -124,13 +125,16 @@ export class ProductsService {
       return c.json({ message: "Transação concluida" });
     },
     getProductsBuy: async (c: Context) => {
-      const productsBuy = this.query.selectProductsBuy({ user_id: 2 });
+      const { userData } = c.get("usuario");
+      const products = this.query.selectProductsBuy({ user_id: userData.id });
 
       c.status(200);
-      return c.json({ productsBuy });
+      return c.json({ products });
     },
     getProductSell: async (c: Context) => {
-      const products = this.query.selectProductsSell({ user_id: 1 });
+      const { userData } = c.get("usuario");
+      console.log(userData);
+      const products = this.query.selectProductsSell({ user_id: userData.id });
 
       c.status(200);
       return c.json({ products });

@@ -26,5 +26,11 @@ export class ProductsRoutes {
     this.app.use("/product/buy/:slug", async (c, next) => {
       return await AuthMiddleware(c, next);
     });
+    this.app.use("/products/buy", async (c, next) => {
+      return await AuthMiddleware(c, next);
+    });
+    this.app.use("/products/sell", async (c, next) => {
+      return await AuthMiddleware(c, next);
+    });
   }
 }

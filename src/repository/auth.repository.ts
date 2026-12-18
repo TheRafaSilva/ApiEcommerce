@@ -28,11 +28,11 @@ export class AuthRepository extends DataBase {
     return this.db
       .prepare(
         /*SQL */ `    
-        SELECT "id" FROM "users" WHERE "email" = ?
+        SELECT "id","password" FROM "users" WHERE "email" = ?
         
     `,
       )
-      .get(email) as { id: number } | undefined;
+      .get(email) as { id: number; password: string } | undefined;
   }
   insertAddress({
     user_id,
