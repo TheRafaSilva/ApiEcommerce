@@ -75,7 +75,7 @@ export class ProductsService {
       });
       console.log(productUserId);
 
-      if (userData.id === productUserId?.product_id) {
+      if (userData.id === productUserId?.user_id) {
         c.status(400);
         return c.json({ message: "Erro ao comprar produto" });
       }
