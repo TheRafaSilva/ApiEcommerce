@@ -1,6 +1,7 @@
 import type { Context } from "hono";
 import { AuthRepository } from "../repository/auth.repository.js";
 import { SessionService } from "../utils/session/session.js";
+import argon2 from "argon2";
 
 export class AuthService {
   query = new AuthRepository();
@@ -19,7 +20,12 @@ export class AuthService {
         estado,
       }: Record<string, any> = await c.req.json();
 
-      const user = this.query.insertUser({ name, email, password });
+      const hashPassword = await argon2.hash(password);
+      const user = this.query.insertUser({
+        name,
+        email,
+        password: hashPassword,
+      });
 
       const selectUser = this.query.selectUser({ email });
 
@@ -44,7 +50,23 @@ export class AuthService {
     postLogin: async (c: Context) => {
       const { email, password }: Record<string, any> = await c.req.json();
 
-      const selectUser = this.query.selectUserLogin({ email, password });
+      const user = this.query.selectUser({ email: email });
+      if (!user) {
+        c.status(404);
+        return c.json({ message: "Dados incorretos" });
+      }
+      const isValid = await argon2.verify(user?.password, password);
+
+      console.log(isValid);
+      if (!isValid) {
+        c.status(404);
+        return c.json({ message: "Dados incorretos" });
+      }
+
+      const selectUser = this.query.selectUserLogin({
+        email,
+        password: user.password,
+      });
 
       if (!selectUser) {
         c.status(404);
